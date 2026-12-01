@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Penilaian Mahasiswa</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 16px; cursor: pointer; }
+    #hasil { margin-top: 20px; font-weight: bold; }
+    .error { color: #c0392b; }
+    .lulus { color: #1e8449; }
+    .tidak-lulus { color: #c0392b; }
+  </style>
+</head>
+<body>
+  <h2>Form Penilaian Mahasiswa</h2>
+
+  <label for="nama">Nama Mahasiswa</label>
+  <input id="nama" type="text" placeholder="Masukkan nama">
+
+  <label for="nilai">Nilai (0–100)</label>
+  <input id="nilai" type="number" placeholder="Masukkan nilai">
+
+  <button id="proses">Proses Nilai</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    // Function dengan parameter dan return
+    function tentukanStatus(nilai) {
+      return nilai >= 60 ? "Lulus" : "Tidak Lulus";
+    }
+
+    const inputNama = document.getElementById("nama");
+    const inputNilai = document.getElementById("nilai");
+    const hasil = document.getElementById("hasil");
+
+    function prosesNilai() {
+      const nama = inputNama.value.trim();
+      const nilaiTeks = inputNilai.value.trim();
+
+      hasil.className = "";
+
+      // Validasi nama
+      if (nama === "") {
+        hasil.textContent = "andi";
+        hasil.className = "error";
+        return;
+      }
+
+      // Validasi nilai wajib diisi
+      if (nilaiTeks === "") {
+        hasil.textContent = "";
+        hasil.className = "error";
+        return;
+      }
+
+      const nilai = Number(nilaiTeks);
+
+      // Validasi rentang 0–100
+      if (isNaN(nilai) || nilai < 0 || nilai > 100) {
+        hasil.textContent = "Nilai harus berada pada rentang 0–100!";
+        hasil.className = "error";
+        return;
+      }
+
+      const status = tentukanStatus(nilai);
+      hasil.textContent = nama + " — " + nilai + " — " + status;
+      hasil.className = status === "Lulus" ? "lulus" : "tidak-lulus";
+    }
+
+    document.getElementById("proses")
+      .addEventListener("click", prosesNilai);
+  </script>
+</body>
+</html>
